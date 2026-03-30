@@ -1,6 +1,10 @@
 import { resolveConfig } from "./core/config.js";
 import { createLogger } from "./core/logger.js";
 import { HttpClient } from "./core/http-client.js";
+import { ReposClient } from "./resources/repos.js";
+import { IssuesClient } from "./resources/issues.js";
+import { PullsClient } from "./resources/pulls.js";
+import { UsersClient } from "./resources/users.js";
 import type { GitHubClientConfig } from "./types/index.js";
 
 /**
@@ -21,6 +25,14 @@ export function createClient(config: GitHubClientConfig) {
     _http: http,
     /** Exposes resolved config for debugging */
     _config: resolved,
+    /** Repository operations */
+    repos: new ReposClient(http),
+    /** Issue operations */
+    issues: new IssuesClient(http),
+    /** Pull request operations */
+    pulls: new PullsClient(http),
+    /** User operations */
+    users: new UsersClient(http),
   };
 }
 
